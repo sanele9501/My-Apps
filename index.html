@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monde Tuckshop — Local Store & Petrol Station</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="brand">
+      <span>MT</span> Monde Tuckshop
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#calculator">Price Calculator</a>
+      <div class="user-status" id="userStatusArea">
+        <span id="welcomeText">Guest Shopper</span>
+        <button class="btn btn-accent" id="openAuthBtn" onclick="openAuthModal('login')">Login / Register</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero / Home Section -->
+  <section class="hero" id="home">
+    <h1>Welcome to Monde Tuckshop</h1>
+    <p>Your trusted neighbourhood general dealer &amp; fuel stop. Quality maize meal, everyday cooking oils, refreshing cold drinks, and reliable car petrol — all in one convenient place.</p>
+    <div class="hero-badges">
+      <div class="badge">🌽 Maize Meal</div>
+      <div class="badge">🌻 Cooking Oils</div>
+      <div class="badge">🥤 Cold Drinks</div>
+      <div class="badge">⛽ Car Petrol (Unleaded 95)</div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Product Form / Horizontal Slider -->
+    <section id="products">
+      <h2>Store Catalogue &amp; Product Slider</h2>
+      <p class="section-subtitle">Slide through our available stock and click <strong>+ Add</strong> to send items directly to the price calculator.</p>
+
+      <div class="slider-wrapper">
+        <div class="slider-controls">
+          <strong>Swipe or use arrows to browse items</strong>
+          <div class="slider-buttons">
+            <button class="slider-btn" onclick="slideProducts(-260)" aria-label="Slide Left">&#8592;</button>
+            <button class="slider-btn" onclick="slideProducts(260)" aria-label="Slide Right">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="product-track" id="productTrack">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Price Calculator Section -->
+    <section id="calculator">
+      <h2>Item &amp; Petrol Price Calculator</h2>
+      <p class="section-subtitle">Select groceries or enter how many litres of car petrol you need to calculate your total bill.</p>
+
+      <div class="calculator-grid">
+        <!-- Left: Add Items & Petrol Form -->
+        <div class="card">
+          <h3>1. Add Groceries</h3>
+          <div class="inline-row" style="margin-top: 0.75rem; margin-bottom: 1.5rem;">
+            <div class="form-group">
+              <label for="itemSelect">Choose Store Item</label>
+              <select id="itemSelect" class="form-control"></select>
+            </div>
+            <div class="form-group" style="max-width: 100px;">
+              <label for="itemQty">Qty</label>
+              <input type="number" id="itemQty" class="form-control" value="1" min="1" max="100" />
+            </div>
+            <button class="btn btn-primary" onclick="addSelectedItem()">Add Item</button>
+          </div>
+
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 1.25rem 0;" />
+
+          <h3>2. Add Car Petrol</h3>
+          <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem;">
+            Current Pump Price: <strong>R22.50 / Litre</strong> (Unleaded 95)
+          </p>
+          <div class="inline-row">
+            <div class="form-group">
+              <label for="petrolLitres">Litres of Petrol</label>
+              <input type="number" id="petrolLitres" class="form-control" placeholder="e.g. 15" min="1" step="0.5" />
+            </div>
+            <button class="btn btn-accent" onclick="addPetrol()">Add Petrol</button>
+          </div>
+        </div>
+
+        <!-- Right: Receipt & Total Calculation -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>Your Receipt</h3>
+            <button class="btn btn-danger" onclick="clearBasket()">Clear All</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty / L</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="basketBody">
+              <tr>
+                <td colspan="4" style="text-align: center; color: var(--muted); padding: 1.5rem 0;">
+                  No items added yet. Slide products above or use the form!
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="total-box">
+            <span>Total Amount Due:</span>
+            <div class="total-amount" id="grandTotal">R0.00</div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="checkoutOrder()">
+            Complete Order
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login / Register Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</div>
+        <div class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Register</div>
+      </div>
+
+      <div id="authAlert" class="alert"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" class="form-control" required placeholder="Enter your username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Account</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display: none;" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="regFullName">Full Name</label>
+          <input type="text" id="regFullName" class="form-control" required placeholder="e.g. Senzo Chule" />
+        </div>
+        <div class="form-group">
+          <label for="regUsername">Choose Username</label>
+          <input type="text" id="regUsername" class="form-control" required placeholder="Create a username" />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Create Password</label>
+          <input type="password" id="regPassword" class="form-control" required minlength="4" placeholder="Minimum 4 characters" />
+        </div>
+        <button type="submit" class="btn btn-accent" style="width: 100%;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Monde Tuckshop — Local Groceries &amp; Petrol Station. School Web Development Project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
