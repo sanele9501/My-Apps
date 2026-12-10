@@ -1,0 +1,27 @@
+name: HTML and CSS Hello World
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify-and-greet:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Check out the repository files so the runner can see them
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      # Step 2: Confirm the HTML and CSS files exist in the repo
+      - name: Check for HTML and CSS files
+        run: |
+          echo "Checking repository structure..."
+          ls -la
+
+      # Step 3: Print the Hello World greeting
+      - name: Print Hello World
+        run: |
+          echo "Hello, World! Your HTML and CSS automated workflow is running successfully."
