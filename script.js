@@ -1,54 +1,189 @@
+// Inline SVG artwork per product type so every item always displays a picture
+function renderItemArtwork(product) {
+  const artByKey = {
+    maize: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <path d="M72 24 H168 L180 116 H60 Z" fill="#ffffff" stroke="#0f294a" stroke-width="3"/>
+        <rect x="80" y="48" width="80" height="36" rx="6" fill="#1e40af"/>
+        <circle cx="120" cy="66" r="11" fill="#f59e0b"/>
+      </svg>
+    `,
+    oil: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <rect x="106" y="16" width="28" height="14" rx="3" fill="#0f294a"/>
+        <path d="M102 30 H138 L154 56 V116 H86 V56 Z" fill="#fef3c7" stroke="#0f294a" stroke-width="3"/>
+        <rect x="94" y="68" width="52" height="28" rx="4" fill="#1e40af"/>
+      </svg>
+    `,
+    drink: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <path d="M96 26 H144 L138 116 H102 Z" fill="#dbeafe" stroke="#0f294a" stroke-width="3"/>
+        <line x1="126" y1="12" x2="117" y2="42" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+        <rect x="100" y="58" width="40" height="28" rx="4" fill="#1e40af"/>
+      </svg>
+    `,
+    water: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <rect x="108" y="16" width="24" height="14" rx="3" fill="#1e40af"/>
+        <path d="M102 30 H138 L146 54 V116 H94 V54 Z" fill="#e0f2fe" stroke="#0f294a" stroke-width="3"/>
+        <path d="M120 62 C110 77 109 89 120 96 C131 89 130 77 120 62 Z" fill="#2563eb"/>
+      </svg>
+    `,
+    energy: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <rect x="92" y="22" width="56" height="94" rx="9" fill="#1e40af" stroke="#0f294a" stroke-width="3"/>
+        <polygon points="123,38 107,68 120,68 116,96 135,64 121,64" fill="#f59e0b"/>
+      </svg>
+    `,
+    bread: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <path d="M64 68 C64 40 92 30 120 30 C148 30 176 40 176 68 V114 H64 Z" fill="#fde68a" stroke="#0f294a" stroke-width="3"/>
+        <path d="M64 68 C64 48 90 42 120 42 C150 42 176 48 176 68" fill="none" stroke="#f59e0b" stroke-width="4"/>
+      </svg>
+    `,
+    yogurt: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <path d="M78 36 H162 L150 116 H90 Z" fill="#ffffff" stroke="#0f294a" stroke-width="3"/>
+        <rect x="72" y="26" width="96" height="12" rx="4" fill="#1e40af"/>
+        <circle cx="120" cy="76" r="14" fill="#f59e0b"/>
+      </svg>
+    `,
+    milk: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <polygon points="86,46 122,26 154,46 154,116 86,116" fill="#ffffff" stroke="#0f294a" stroke-width="3"/>
+        <rect x="94" y="64" width="52" height="30" rx="4" fill="#1e40af"/>
+      </svg>
+    `,
+    eggs: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <ellipse cx="88" cy="76" rx="18" ry="25" fill="#fef3c7" stroke="#0f294a" stroke-width="3"/>
+        <ellipse cx="120" cy="70" rx="18" ry="25" fill="#ffffff" stroke="#0f294a" stroke-width="3"/>
+        <ellipse cx="152" cy="76" rx="18" ry="25" fill="#fef3c7" stroke="#0f294a" stroke-width="3"/>
+      </svg>
+    `,
+    meat: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <rect x="66" y="42" width="108" height="72" rx="11" fill="#fecaca" stroke="#0f294a" stroke-width="3"/>
+        <circle cx="100" cy="78" r="15" fill="#dc2626"/>
+        <circle cx="140" cy="78" r="15" fill="#dc2626"/>
+      </svg>
+    `,
+    salt: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <rect x="108" y="18" width="24" height="14" rx="3" fill="#1e40af"/>
+        <rect x="94" y="32" width="52" height="84" rx="8" fill="#ffffff" stroke="#0f294a" stroke-width="3"/>
+        <rect x="100" y="58" width="40" height="32" rx="4" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+        <circle cx="111" cy="74" r="2.5" fill="#0f294a"/>
+        <circle cx="120" cy="74" r="2.5" fill="#0f294a"/>
+        <circle cx="129" cy="74" r="2.5" fill="#0f294a"/>
+      </svg>
+    `,
+    sugar: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <path d="M78 30 H162 L172 116 H68 Z" fill="#ffffff" stroke="#0f294a" stroke-width="3"/>
+        <rect x="86" y="52" width="68" height="36" rx="5" fill="#1e40af"/>
+        <polygon points="120,58 129,70 120,82 111,70" fill="#f59e0b"/>
+      </svg>
+    `,
+    tea: `
+      <svg viewBox="0 0 240 140" class="product-svg" role="img" aria-label="${product.name}">
+        <rect width="240" height="140" rx="8" fill="#eff6ff"/>
+        <rect x="74" y="36" width="92" height="78" rx="7" fill="#fef3c7" stroke="#0f294a" stroke-width="3"/>
+        <rect x="86" y="48" width="68" height="28" rx="4" fill="#1e40af"/>
+        <circle cx="120" cy="92" r="9" fill="#d97706"/>
+      </svg>
+    `
+  };
+
+  return artByKey[product.art] || artByKey.sugar;
+}
+
 // 1. Store Products Data
 const storeProducts = [
-  { id: 1, name: "Super Maize Meal (10kg)", category: "Maize Meal", price: 115.00, icon: "🌽", desc: "Fortified white super maize meal for smooth pap." },
-  { id: 2, name: "Super Maize Meal (5kg)", category: "Maize Meal", price: 62.50, icon: "🌽", desc: "Convenient family-size 5kg bag of maize meal." },
-  { id: 3, name: "Sunflower Cooking Oil (2L)", category: "Cooking Oil", price: 68.00, icon: "🌻", desc: "Pure triple-refined sunflower cooking oil." },
-  { id: 4, name: "Sunflower Cooking Oil (750ml)", category: "Cooking Oil", price: 29.00, icon: "🍾", desc: "Everyday cooking oil bottle for frying & baking." },
-  { id: 5, name: "Assorted Cold Drink (2L)", category: "Drinks", price: 24.00, icon: "🥤", desc: "Ice-cold fizzy cola, orange, or lemon soda." },
-  { id: 6, name: "Still Spring Water (500ml)", category: "Drinks", price: 10.00, icon: "💧", desc: "Refreshing chilled bottled spring water." },
-  { id: 7, name: "Energy Drink Can (500ml)", category: "Drinks", price: 18.50, icon: "⚡", desc: "Instant energy boost for drivers and students." },
-  { id: 8, name: "Unleaded 95 Car Petrol (1L)", category: "Car Petrol", price: 22.50, icon: "⛽", desc: "Clean high-octane unleaded petrol per litre." }
+  { id: 1, name: "Super Maize Meal (10kg)", category: "Maize Meal", price: 115.00, art: "maize", desc: "Fortified white super maize meal for smooth pap." },
+  { id: 2, name: "Super Maize Meal (5kg)", category: "Maize Meal", price: 62.50, art: "maize", desc: "Convenient family-size 5kg bag of maize meal." },
+  { id: 3, name: "Sunflower Cooking Oil (2L)", category: "Cooking Oil", price: 68.00, art: "oil", desc: "Pure triple-refined sunflower cooking oil." },
+  { id: 4, name: "Sunflower Cooking Oil (750ml)", category: "Cooking Oil", price: 29.00, art: "oil", desc: "Everyday cooking oil bottle for frying & baking." },
+  { id: 5, name: "Assorted Cold Drink (2L)", category: "Drinks", price: 24.00, art: "drink", desc: "Ice-cold fizzy cola, orange, or lemon soda." },
+  { id: 6, name: "Still Spring Water (500ml)", category: "Drinks", price: 10.00, art: "water", desc: "Refreshing chilled bottled spring water." },
+  { id: 7, name: "Energy Drink Can (500ml)", category: "Drinks", price: 18.50, art: "energy", desc: "Instant energy boost for students and shoppers." },
+  { id: 8, name: "White Bread Loaf (700g)", category: "Bakery", price: 18.00, art: "bread", desc: "Soft freshly baked sliced white bread for sandwiches & toast." },
+  { id: 9, name: "Dairy Yogurt Tub (500g)", category: "Dairy", price: 21.00, art: "yogurt", desc: "Creamy chilled strawberry or vanilla dairy yogurt." },
+  { id: 10, name: "Fresh Full Cream Milk (1L)", category: "Dairy", price: 23.50, art: "milk", desc: "Chilled full cream milk for coffee, cereal & baking." },
+  { id: 11, name: "Large Eggs (6 Pack)", category: "Dairy & Eggs", price: 26.00, art: "eggs", desc: "Six fresh large farm eggs for everyday meals." },
+  { id: 12, name: "Braai Boerewors (500g)", category: "Meat", price: 58.00, art: "meat", desc: "Seasoned traditional sausage pack ready for pan or braai." },
+  { id: 13, name: "Chicken Drumsticks (1kg)", category: "Meat", price: 64.00, art: "meat", desc: "Fresh chicken drumsticks for stews, roasting, or frying." },
+  { id: 14, name: "Fine Table Salt (500g)", category: "Pantry", price: 11.50, art: "salt", desc: "Iodated fine table salt for cooking and seasoning." },
+  { id: 15, name: "White Sugar (2kg)", category: "Pantry", price: 46.00, art: "sugar", desc: "Refined white crystal sugar for tea, coffee & baking." },
+  { id: 16, name: "Rooibos Tea Bags (40 Pack)", category: "Pantry", price: 27.50, art: "tea", desc: "Rich, caffeine-free South African rooibos tea bags." }
 ];
 
-const PETROL_PRICE_PER_LITRE = 22.50;
-let basket = [];
+let cart = JSON.parse(localStorage.getItem("mondeCart") || "[]");
+let lastCompletedSlip = null;
 
 // 2. Render Product Slider & Dropdown Options
 function initStore() {
   const track = document.getElementById("productTrack");
   const select = document.getElementById("itemSelect");
+  const guestInput = document.getElementById("guestLabelInput");
+
+  if (guestInput) {
+    guestInput.value = localStorage.getItem("mondeGuestLabel") || "";
+  }
 
   track.innerHTML = "";
   select.innerHTML = "";
 
   storeProducts.forEach(product => {
-    // Slider Card
     const card = document.createElement("div");
     card.className = "product-card";
     card.innerHTML = `
+      <div class="product-image-wrap">
+        ${renderItemArtwork(product)}
+      </div>
       <div>
-        <div class="product-icon">${product.icon}</div>
         <div class="product-category">${product.category}</div>
         <div class="product-title">${product.name}</div>
         <p class="product-desc">${product.desc}</p>
       </div>
       <div class="product-footer">
         <span class="price-tag">R${product.price.toFixed(2)}</span>
-        <button class="btn btn-accent" onclick="quickAdd(${product.id})">+ Add</button>
+        <button class="btn btn-accent" onclick="quickAdd(${product.id})">+ Add to Cart</button>
       </div>
     `;
     track.appendChild(card);
 
-    // Dropdown Option (exclude petrol since petrol has its own litre input)
-    if (product.category !== "Car Petrol") {
-      const option = document.createElement("option");
-      option.value = product.id;
-      option.textContent = `${product.name} — R${product.price.toFixed(2)}`;
-      select.appendChild(option);
-    }
+    const option = document.createElement("option");
+    option.value = product.id;
+    option.textContent = `${product.name} — R${product.price.toFixed(2)}`;
+    select.appendChild(option);
   });
 
-  checkLoggedInUser();
+  renderCart();
+}
+
+function saveGuestLabel() {
+  const input = document.getElementById("guestLabelInput");
+  if (input) {
+    localStorage.setItem("mondeGuestLabel", input.value);
+  }
+}
+
+function getShopperLabel() {
+  const customGuest = (document.getElementById("guestLabelInput")?.value || "").trim();
+  return customGuest ? `Guest: ${customGuest}` : "Guest Shopper";
 }
 
 // 3. Horizontal Slider Controls
@@ -57,16 +192,34 @@ function slideProducts(offset) {
   track.scrollBy({ left: offset, behavior: "smooth" });
 }
 
-// 4. Price Calculator Functions
+// 4. Shopping Cart & Price Calculator Functions
+function saveCart() {
+  localStorage.setItem("mondeCart", JSON.stringify(cart));
+}
+
+function showToast(message) {
+  const toast = document.getElementById("cartToast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
+}
+
+function openCartDrawer() {
+  document.getElementById("cartDrawer").classList.add("active");
+  document.getElementById("cartDrawerOverlay").classList.add("active");
+}
+
+function closeCartDrawer() {
+  document.getElementById("cartDrawer").classList.remove("active");
+  document.getElementById("cartDrawerOverlay").classList.remove("active");
+}
+
 function quickAdd(productId) {
   const product = storeProducts.find(p => p.id === productId);
   if (!product) return;
-
-  if (product.category === "Car Petrol") {
-    addItemToBasket("Unleaded 95 Petrol", 1, PETROL_PRICE_PER_LITRE, "L");
-  } else {
-    addItemToBasket(product.name, 1, product.price, "x");
-  }
+  addItemToCart(product.name, 1, product.price);
 }
 
 function addSelectedItem() {
@@ -78,203 +231,93 @@ function addSelectedItem() {
   }
   const product = storeProducts.find(p => p.id === id);
   if (product) {
-    addItemToBasket(product.name, qty, product.price, "x");
+    addItemToCart(product.name, qty, product.price);
   }
 }
 
-function addPetrol() {
-  const litres = parseFloat(document.getElementById("petrolLitres").value);
-  if (isNaN(litres) || litres <= 0) {
-    alert("Please enter a valid number of petrol litres.");
-    return;
-  }
-  addItemToBasket("Unleaded 95 Petrol", litres, PETROL_PRICE_PER_LITRE, "L");
-  document.getElementById("petrolLitres").value = "";
-}
-
-function addItemToBasket(name, qty, unitPrice, unitLabel) {
-  const existing = basket.find(item => item.name === name);
+function addItemToCart(name, qty, unitPrice) {
+  const existing = cart.find(item => item.name === name);
   if (existing) {
     existing.qty += qty;
   } else {
-    basket.push({ name, qty, unitPrice, unitLabel });
+    cart.push({ name, qty, unitPrice });
   }
-  renderBasket();
+  saveCart();
+  renderCart();
+  showToast(`Added ${qty}x${name} to cart`);
 }
 
-function removeBasketItem(index) {
-  basket.splice(index, 1);
-  renderBasket();
+function updateCartQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+  saveCart();
+  renderCart();
 }
 
-function clearBasket() {
-  basket = [];
-  renderBasket();
+function removeCartItem(index) {
+  cart.splice(index, 1);
+  saveCart();
+  renderCart();
 }
 
-function renderBasket() {
-  const tbody = document.getElementById("basketBody");
+function clearCart() {
+  cart = [];
+  saveCart();
+  renderCart();
+}
+
+function getCartGrandTotal() {
+  return cart.reduce((sum, item) => sum + item.qty * item.unitPrice, 0);
+}
+
+function renderCart() {
+  const tbody = document.getElementById("cartBody");
+  const drawerBody = document.getElementById("drawerCartItems");
   const totalEl = document.getElementById("grandTotal");
+  const drawerTotalEl = document.getElementById("drawerGrandTotal");
+  const badgeEl = document.getElementById("cartBadge");
+  const countEl = document.getElementById("cartItemCount");
 
-  if (basket.length === 0) {
+  const totalItemsCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  badgeEl.textContent = totalItemsCount;
+  countEl.textContent = totalItemsCount;
+
+  if (cart.length === 0) {
     tbody.innerHTML = `
       <tr>
         <td colspan="4" style="text-align: center; color: var(--muted); padding: 1.5rem 0;">
-          No items added yet. Slide products above or use the form!
+          Your cart is empty. Slide products above or use the form!
         </td>
       </tr>
     `;
+    drawerBody.innerHTML = `
+      <p style="text-align: center; color: var(--muted); margin-top: 2rem;">
+        Your shopping cart is currently empty.
+      </p>
+    `;
     totalEl.textContent = "R0.00";
+    drawerTotalEl.textContent = "R0.00";
     return;
   }
 
   let grandTotal = 0;
   tbody.innerHTML = "";
+  drawerBody.innerHTML = "";
 
-  basket.forEach((item, index) => {
+  cart.forEach((item, index) => {
     const subtotal = item.qty * item.unitPrice;
     grandTotal += subtotal;
 
     const row = document.createElement("tr");
     row.innerHTML = `
       <td><strong>${item.name}</strong><br><small style="color:var(--muted)">@ R${item.unitPrice.toFixed(2)}</small></td>
-      <td>${item.qty}${item.unitLabel}</td>
-      <td><strong>R${subtotal.toFixed(2)}</strong></td>
-      <td><button class="btn btn-danger" onclick="removeBasketItem(${index})">X</button></td>
-    `;
-    tbody.appendChild(row);
-  });
-
-  totalEl.textContent = `R${grandTotal.toFixed(2)}`;
-}
-
-function checkoutOrder() {
-  if (basket.length === 0) {
-    alert("Your basket is empty! Add items or petrol before checking out.");
-    return;
-  }
-  const currentUser = JSON.parse(localStorage.getItem("mondeCurrentUser"));
-  if (!currentUser) {
-    alert("Please login or register an account before completing your order.");
-    openAuthModal("login");
-    return;
-  }
-  const total = document.getElementById("grandTotal").textContent;
-  alert(`Thank you, ${currentUser.fullName}! Your Monde Tuckshop order (${total}) has been placed.`);
-  clearBasket();
-}
-
-// 5. Registration & Login Authentication (Stored in Browser LocalStorage)
-function openAuthModal(tab) {
-  document.getElementById("authModal").classList.add("active");
-  switchAuthTab(tab);
-}
-
-function closeAuthModal() {
-  document.getElementById("authModal").classList.remove("active");
-  clearAuthAlert();
-}
-
-function switchAuthTab(tab) {
-  clearAuthAlert();
-  const loginForm = document.getElementById("loginForm");
-  const registerForm = document.getElementById("registerForm");
-  const tabLogin = document.getElementById("tabLogin");
-  const tabRegister = document.getElementById("tabRegister");
-
-  if (tab === "login") {
-    loginForm.style.display = "block";
-    registerForm.style.display = "none";
-    tabLogin.classList.add("active");
-    tabRegister.classList.remove("active");
-  } else {
-    loginForm.style.display = "none";
-    registerForm.style.display = "block";
-    tabLogin.classList.remove("active");
-    tabRegister.classList.add("active");
-  }
-}
-
-function showAuthAlert(message, type) {
-  const alertBox = document.getElementById("authAlert");
-  alertBox.textContent = message;
-  alertBox.className = `alert ${type}`;
-}
-
-function clearAuthAlert() {
-  const alertBox = document.getElementById("authAlert");
-  alertBox.className = "alert";
-  alertBox.textContent = "";
-}
-
-function handleRegister(event) {
-  event.preventDefault();
-  const fullName = document.getElementById("regFullName").value.trim();
-  const username = document.getElementById("regUsername").value.trim().toLowerCase();
-  const password = document.getElementById("regPassword").value;
-
-  const users = JSON.parse(localStorage.getItem("mondeUsers") || "[]");
-  if (users.some(u => u.username === username)) {
-    showAuthAlert("That username is already taken. Please choose another.", "error");
-    return;
-  }
-
-  const newUser = { fullName, username, password };
-  users.push(newUser);
-  localStorage.setItem("mondeUsers", JSON.stringify(users));
-  localStorage.setItem("mondeCurrentUser", JSON.stringify(newUser));
-
-  showAuthAlert("Account registered! Logging you in...", "success");
-  setTimeout(() => {
-    closeAuthModal();
-    checkLoggedInUser();
-    document.getElementById("registerForm").reset();
-  }, 900);
-}
-
-function handleLogin(event) {
-  event.preventDefault();
-  const username = document.getElementById("loginUsername").value.trim().toLowerCase();
-  const password = document.getElementById("loginPassword").value;
-
-  const users = JSON.parse(localStorage.getItem("mondeUsers") || "[]");
-  const matchedUser = users.find(u => u.username === username && u.password === password);
-
-  if (!matchedUser) {
-    showAuthAlert("Invalid username or password. Register if you don't have an account.", "error");
-    return;
-  }
-
-  localStorage.setItem("mondeCurrentUser", JSON.stringify(matchedUser));
-  showAuthAlert(`Welcome back, ${matchedUser.fullName}!`, "success");
-  setTimeout(() => {
-    closeAuthModal();
-    checkLoggedInUser();
-    document.getElementById("loginForm").reset();
-  }, 800);
-}
-
-function logoutUser() {
-  localStorage.removeItem("mondeCurrentUser");
-  checkLoggedInUser();
-}
-
-function checkLoggedInUser() {
-  const userArea = document.getElementById("userStatusArea");
-  const currentUser = JSON.parse(localStorage.getItem("mondeCurrentUser"));
-
-  if (currentUser) {
-    userArea.innerHTML = `
-      <span>Hi, <strong>${currentUser.fullName}</strong></span>
-      <button class="btn btn-danger" onclick="logoutUser()">Logout</button>
-    `;
-  } else {
-    userArea.innerHTML = `
-      <span>Guest Shopper</span>
-      <button class="btn btn-accent" onclick="openAuthModal('login')">Login / Register</button>
-    `;
-  }
-}
-
-// Initialize App on Page Load
-window.addEventListener("DOMContentLoaded", initStore);
+      <td>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="updateCartQty(${index}, -1)">-</button>
+          <span>${item.qty}x</span>
+          <button class="qty-btn" onclick="updateCartQty(${index}, 1)">+</button>
+        </div>
+      </td>
+      <td><strong>R${subtotal.toFixed(2

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monde Tuckshop — Local Store & Petrol Station</title>
+  <title>Monde Tuckshop — Local Store</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <!-- Header & Navigation -->
-  <header>
+  <header class="no-print">
     <div class="brand">
       <span>MT</span> Monde Tuckshop
     </div>
@@ -17,30 +17,31 @@
       <a href="#home">Home</a>
       <a href="#products">Products</a>
       <a href="#calculator">Price Calculator</a>
-      <div class="user-status" id="userStatusArea">
-        <span id="welcomeText">Guest Shopper</span>
-        <button class="btn btn-accent" id="openAuthBtn" onclick="openAuthModal('login')">Login / Register</button>
-      </div>
+      <button class="cart-nav-btn" onclick="openCartDrawer()" aria-label="Open Shopping Cart">
+        🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <span class="guest-badge">Guest Shopper</span>
     </nav>
   </header>
 
   <!-- Hero / Home Section -->
-  <section class="hero" id="home">
+  <section class="hero no-print" id="home">
     <h1>Welcome to Monde Tuckshop</h1>
-    <p>Your trusted neighbourhood general dealer &amp; fuel stop. Quality maize meal, everyday cooking oils, refreshing cold drinks, and reliable car petrol — all in one convenient place.</p>
+    <p>Your trusted neighbourhood general dealer. Quality maize meal, everyday cooking oils, fresh bread, dairy, meat, pantry essentials, and refreshing cold drinks — all in one convenient place.</p>
     <div class="hero-badges">
       <div class="badge">🌽 Maize Meal</div>
       <div class="badge">🌻 Cooking Oils</div>
+      <div class="badge">🍞 Bakery &amp; Dairy</div>
+      <div class="badge">🥩 Meat &amp; Pantry</div>
       <div class="badge">🥤 Cold Drinks</div>
-      <div class="badge">⛽ Car Petrol (Unleaded 95)</div>
     </div>
   </section>
 
-  <main>
+  <main class="no-print">
     <!-- Product Form / Horizontal Slider -->
     <section id="products">
       <h2>Store Catalogue &amp; Product Slider</h2>
-      <p class="section-subtitle">Slide through our available stock and click <strong>+ Add</strong> to send items directly to the price calculator.</p>
+      <p class="section-subtitle">Slide through our available stock and click <strong>+ Add to Cart</strong> to add items to your shopping cart.</p>
 
       <div class="slider-wrapper">
         <div class="slider-controls">
@@ -57,16 +58,19 @@
       </div>
     </section>
 
-    <!-- Price Calculator Section -->
+    <!-- Price Calculator & Shopping Cart Section -->
     <section id="calculator">
-      <h2>Item &amp; Petrol Price Calculator</h2>
-      <p class="section-subtitle">Select groceries or enter how many litres of car petrol you need to calculate your total bill.</p>
+      <h2>Item Price Calculator</h2>
+      <p class="section-subtitle">Select store items and quantities to calculate your total and add them to your shopping cart.</p>
 
       <div class="calculator-grid">
-        <!-- Left: Add Items & Petrol Form -->
+        <!-- Left: Add Items Form -->
         <div class="card">
-          <h3>1. Add Groceries</h3>
-          <div class="inline-row" style="margin-top: 0.75rem; margin-bottom: 1.5rem;">
+          <h3>Add Store Items to Cart</h3>
+          <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem;">
+            Pick an item from the store and choose how many units you want.
+          </p>
+          <div class="inline-row" style="margin-top: 0.75rem;">
             <div class="form-group">
               <label for="itemSelect">Choose Store Item</label>
               <select id="itemSelect" class="form-control"></select>
@@ -75,44 +79,41 @@
               <label for="itemQty">Qty</label>
               <input type="number" id="itemQty" class="form-control" value="1" min="1" max="100" />
             </div>
-            <button class="btn btn-primary" onclick="addSelectedItem()">Add Item</button>
-          </div>
-
-          <hr style="border: none; border-top: 1px solid var(--border); margin: 1.25rem 0;" />
-
-          <h3>2. Add Car Petrol</h3>
-          <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem;">
-            Current Pump Price: <strong>R22.50 / Litre</strong> (Unleaded 95)
-          </p>
-          <div class="inline-row">
-            <div class="form-group">
-              <label for="petrolLitres">Litres of Petrol</label>
-              <input type="number" id="petrolLitres" class="form-control" placeholder="e.g. 15" min="1" step="0.5" />
-            </div>
-            <button class="btn btn-accent" onclick="addPetrol()">Add Petrol</button>
+            <button class="btn btn-primary" onclick="addSelectedItem()">Add to Cart</button>
           </div>
         </div>
 
-        <!-- Right: Receipt & Total Calculation -->
+        <!-- Right: Shopping Cart Summary & Total Calculation -->
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3>Your Receipt</h3>
-            <button class="btn btn-danger" onclick="clearBasket()">Clear All</button>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+            <h3>🛒 Guest Cart (<span id="cartItemCount">0</span>)</h3>
+            <button class="btn btn-danger" onclick="clearCart()">Clear Cart</button>
+          </div>
+
+          <div class="form-group" style="margin-top: 0.85rem; margin-bottom: 0.5rem;">
+            <label for="guestLabelInput">Guest Name / Note for Slip (Optional)</label>
+            <input
+              type="text"
+              id="guestLabelInput"
+              class="form-control"
+              placeholder="e.g. Walk-in Guest or Table 2"
+              oninput="saveGuestLabel()"
+            />
           </div>
 
           <table>
             <thead>
               <tr>
                 <th>Item</th>
-                <th>Qty / L</th>
+                <th>Qty</th>
                 <th>Subtotal</th>
                 <th></th>
               </tr>
             </thead>
-            <tbody id="basketBody">
+            <tbody id="cartBody">
               <tr>
                 <td colspan="4" style="text-align: center; color: var(--muted); padding: 1.5rem 0;">
-                  No items added yet. Slide products above or use the form!
+                  Your cart is empty. Slide products above or use the form!
                 </td>
               </tr>
             </tbody>
@@ -123,60 +124,67 @@
             <div class="total-amount" id="grandTotal">R0.00</div>
           </div>
 
-          <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="checkoutOrder()">
-            Complete Order
-          </button>
+          <div class="cart-actions">
+            <button class="btn btn-primary" onclick="checkoutOrder(true)">
+              Checkout &amp; Print Slip
+            </button>
+            <button class="btn btn-outline" onclick="printCurrentSlip()">
+              🖨️ Print Purchase Slip
+            </button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Login / Register Modal -->
-  <div class="modal-overlay" id="authModal">
-    <div class="modal-box">
-      <button class="close-modal" onclick="closeAuthModal()">&times;</button>
-
-      <div class="auth-tabs">
-        <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</div>
-        <div class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Register</div>
-      </div>
-
-      <div id="authAlert" class="alert"></div>
-
-      <!-- Login Form -->
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label for="loginUsername">Username</label>
-          <input type="text" id="loginUsername" class="form-control" required placeholder="Enter your username" />
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" class="form-control" required placeholder="Enter your password" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Account</button>
-      </form>
-
-      <!-- Register Form -->
-      <form id="registerForm" style="display: none;" onsubmit="handleRegister(event)">
-        <div class="form-group">
-          <label for="regFullName">Full Name</label>
-          <input type="text" id="regFullName" class="form-control" required placeholder="e.g. Senzo Chule" />
-        </div>
-        <div class="form-group">
-          <label for="regUsername">Choose Username</label>
-          <input type="text" id="regUsername" class="form-control" required placeholder="Create a username" />
-        </div>
-        <div class="form-group">
-          <label for="regPassword">Create Password</label>
-          <input type="password" id="regPassword" class="form-control" required minlength="4" placeholder="Minimum 4 characters" />
-        </div>
-        <button type="submit" class="btn btn-accent" style="width: 100%;">Create Account</button>
-      </form>
+  <!-- Slide-out Cart Drawer -->
+  <div class="drawer-overlay no-print" id="cartDrawerOverlay" onclick="closeCartDrawer()"></div>
+  <aside class="cart-drawer no-print" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>🛒 Guest Shopping Cart</h3>
+      <button class="close-modal" style="position: static;" onclick="closeCartDrawer()">&times;</button>
     </div>
-  </div>
+    <div class="drawer-body" id="drawerCartItems">
+      <!-- Populated dynamically by script.js -->
+    </div>
+    <div class="drawer-footer">
+      <div class="total-box" style="margin-top: 0; margin-bottom: 0.9rem;">
+        <span>Cart Total:</span>
+        <div class="total-amount" id="drawerGrandTotal">R0.00</div>
+      </div>
+      <button class="btn btn-primary" style="width: 100%; margin-bottom: 0.5rem;" onclick="checkoutOrder(true)">
+        Checkout &amp; Print Slip
+      </button>
+      <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.5rem;" onclick="printCurrentSlip()">
+        🖨️ Print Purchase Slip
+      </button>
+      <button class="btn btn-danger" style="width: 100%;" onclick="clearCart()">
+        Empty Cart
+      </button>
+    </div>
+  </aside>
 
-  <footer>
-    <p>&copy; 2026 Monde Tuckshop — Local Groceries &amp; Petrol Station. School Web Development Project.</p>
+  <!-- Printable Purchase Slip (Hidden on screen, shown on @media print) -->
+  <section id="purchaseSlip" aria-label="Printable Purchase Slip">
+    <div class="slip-header">
+      <h2>MONDE TUCKSHOP</h2>
+      <p>Local Store &amp; Groceries</p>
+      <p class="slip-title">PURCHASE SLIP</p>
+      <div id="slipMeta" class="slip-meta"></div>
+    </div>
+    <div id="slipItems" class="slip-items"></div>
+    <div class="slip-total">
+      <span>TOTAL DUE</span>
+      <span id="slipTotalAmount">R0.00</span>
+    </div>
+    <p class="slip-footer">Thank you for shopping at Monde Tuckshop!</p>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast no-print" id="cartToast">Added to cart!</div>
+
+  <footer class="no-print">
+    <p>&copy; 2026 Monde Tuckshop — Local Store &amp; Groceries. School Web Development Project.</p>
   </footer>
 
   <script src="script.js"></script>
